@@ -3,7 +3,10 @@ import React from "react";
 export default function Footer() {
   return (
     <>
-      <footer id="footer" className="footer-16 footer position-relative ">
+      <footer
+        id="footer"
+        className="footer-16 footer position-relative bg-dark"
+      >
         <div className="container">
           <div className="footer-main" data-aos="fade-up" data-aos-delay="100">
             <div className="row align-items-start">
@@ -13,9 +16,9 @@ export default function Footer() {
                     href="index.html"
                     className="logo d-flex align-items-center mb-4"
                   >
-                    <span className="sitename">TrendyShop</span>
+                    <span className="sitename text-light">TrendyShop</span>
                   </a>
-                  <p className="brand-description">
+                  <p className="brand-description text-light">
                     Crafting exceptional digital experiences through thoughtful
                     design and innovative solutions that elevate your brand
                     presence.
@@ -24,17 +27,17 @@ export default function Footer() {
                   <div className="contact-info mt-5">
                     <div className="contact-item">
                       <i className="bi bi-geo-alt"></i>
-                      <span>
+                      <span className="text-light">
                         123 Creative Boulevard, Design District, NY 10012
                       </span>
                     </div>
                     <div className="contact-item">
                       <i className="bi bi-telephone"></i>
-                      <span>+1 (555) 987-6543</span>
+                      <span className="text-light">+1 (555) 987-6543</span>
                     </div>
                     <div className="contact-item">
                       <i className="bi bi-envelope"></i>
-                      <span>hello@designstudio.com</span>
+                      <span className="text-light">hello@designstudio.com</span>
                     </div>
                   </div>
                 </div>
@@ -44,53 +47,93 @@ export default function Footer() {
                 <div className="footer-nav-wrapper">
                   <div className="row">
                     <div className="col-6 col-lg-3">
-                      <div className="nav-column">
-                        <h6>Studio</h6>
+                      <div className="nav-column ">
+                        <h6 className="text-light">Studio</h6>
                         <nav className="footer-nav">
-                          <a href="#!">Our Story</a>
-                          <a href="#!">Design Process</a>
-                          <a href="#!">Portfolio</a>
-                          <a href="#!">Case Studies</a>
-                          <a href="#!">Awards</a>
+                          <a href="#!" className="text-light">
+                            Our Story
+                          </a>
+                          <a href="#!" className="text-light">
+                            Design Process
+                          </a>
+                          <a href="#!" className="text-light">
+                            Portfolio
+                          </a>
+                          <a href="#!" className="text-light">
+                            Case Studies
+                          </a>
+                          <a href="#!" className="text-light">
+                            Awards
+                          </a>
                         </nav>
                       </div>
                     </div>
 
                     <div className="col-6 col-lg-3">
                       <div className="nav-column">
-                        <h6>Services</h6>
+                        <h6 className="text-light">Services</h6>
                         <nav className="footer-nav">
-                          <a href="#!">Brand Identity</a>
-                          <a href="#!">Web Design</a>
-                          <a href="#!">Mobile Apps</a>
-                          <a href="#!">Digital Strategy</a>
-                          <a href="#!">Consultation</a>
+                          <a href="#!" className="text-light">
+                            Brand Identity
+                          </a>
+                          <a href="#!" className="text-light">
+                            Web Design
+                          </a>
+                          <a href="#!" className="text-light">
+                            Mobile Apps
+                          </a>
+                          <a href="#!" className="text-light">
+                            Digital Strategy
+                          </a>
+                          <a href="#!" className="text-light">
+                            Consultation
+                          </a>
                         </nav>
                       </div>
                     </div>
 
                     <div className="col-6 col-lg-3">
                       <div className="nav-column">
-                        <h6>Resources</h6>
+                        <h6 className="text-light">Resources</h6>
                         <nav className="footer-nav">
-                          <a href="#!">Design Blog</a>
-                          <a href="#!">Style Guide</a>
-                          <a href="#!">Free Assets</a>
-                          <a href="#!">Tutorials</a>
-                          <a href="#!">Inspiration</a>
+                          <a href="#!" className="text-light">
+                            Design Blog
+                          </a>
+                          <a href="#!" className="text-light">
+                            Style Guide
+                          </a>
+                          <a href="#!" className="text-light">
+                            Free Assets
+                          </a>
+                          <a href="#!" className="text-light">
+                            Tutorials
+                          </a>
+                          <a href="#!" className="text-light">
+                            Inspiration
+                          </a>
                         </nav>
                       </div>
                     </div>
 
                     <div className="col-6 col-lg-3">
                       <div className="nav-column">
-                        <h6>Connect</h6>
+                        <h6 className="text-light">Connect</h6>
                         <nav className="footer-nav">
-                          <a href="#!">Start Project</a>
-                          <a href="#!">Schedule Call</a>
-                          <a href="#!">Join Newsletter</a>
-                          <a href="#!">Follow Updates</a>
-                          <a href="#!">Partnership</a>
+                          <a href="#!" className="text-light">
+                            Start Project
+                          </a>
+                          <a href="#!" className="text-light">
+                            Schedule Call
+                          </a>
+                          <a href="#!" className="text-light">
+                            Join Newsletter
+                          </a>
+                          <a href="#!" className="text-light">
+                            Follow Updates
+                          </a>
+                          <a href="#!" className="text-light">
+                            Partnership
+                          </a>
                         </nav>
                       </div>
                     </div>
@@ -111,28 +154,39 @@ export default function Footer() {
               <div className="row align-items-center">
                 <div className="col-lg-6">
                   <div className="copyright">
-                    <p>
-                      © <span className="sitename">TrendyShop</span>. All rights
-                      reserved.
+                    <p className="text-light">
+                      © <span className="sitename text-light">TrendyShop</span>.
+                      All rights reserved.
                     </p>
                   </div>
                 </div>
 
                 <div className="col-lg-6">
                   <div className="legal-links">
-                    <a href="#!">Privacy Policy</a>
-                    <a href="#!">Terms of Service</a>
-                    <a href="#!">Cookie Policy</a>
-                    <div className="credits">
-                      {/* <!-- All the links in the footer should remain intact. -->
-                  <!-- You can delete the links only if you've purchased the pro version. -->
-                  <!-- Licensing information: https://bootstrapmade.com/license/ -->
-                  <!-- Purchase the pro version with working PHP/AJAX contact form: [buy-url] --> */}
+                    <a href="#!" className="text-light">
+                      Privacy Policy
+                    </a>
+                    <a href="#!" className="text-light">
+                      Terms of Service
+                    </a>
+                    <a href="#!" className="text-light">
+                      Cookie Policy
+                    </a>
+                    <div className="credits text-light">
                       Designed by{" "}
-                      <a href="https://bootstrapmade.com/">BootstrapMade</a>.
-                      Distributed by{" "}
-                      <a href="https://themewagon.com" target="_blank">
-                        ThemeWagon
+                      <a
+                        href="https://bootstrapmade.com/"
+                        className="text-light"
+                      >
+                        BootstrapMade
+                      </a>
+                      . Distributed by{" "}
+                      <a
+                        href="https://themewagon.com"
+                        target="_blank"
+                        className="text-light"
+                      >
+                        Saurabh Yadav
                       </a>
                     </div>
                   </div>
