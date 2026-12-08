@@ -2,6 +2,8 @@ import React from "react";
 import About from "../Components/About";
 import Feature from "../Components/Feature";
 import CustomerSupport from "../Components/CustomerSupport";
+import Product from "../Components/Product";
+import Testimonial from "../Components/Testimonial";
 
 export default function HomePage() {
   return (
@@ -171,6 +173,8 @@ export default function HomePage() {
       <About />
       <Feature />
       <CustomerSupport />
+      <Product />
+      <Testimonial />
     </>
   );
 }
