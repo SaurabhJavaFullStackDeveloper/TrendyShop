@@ -1,6 +1,20 @@
-import React from "react";
+import React, { useState } from "react";
 
 export default function Navbar() {
+  let [settingData, SetSettingData] = useState({
+    siteName: import.meta.env.VITE_APP_SITE_NAME,
+    map: import.meta.env.VITE_APP_MAP1,
+    address: import.meta.env.VITE_APP_ADDRESS,
+    email: import.meta.env.VITE_APP_EMAIL,
+    phone: import.meta.env.VITE_APP_PHONE,
+    whatsapp: import.meta.env.VITE_APP_WHATSAPP,
+    facebook: import.meta.env.VITE_APP_FACEBOOK,
+    twitter: import.meta.env.VITE_APP_TWITTER,
+    linkedin: import.meta.env.VITE_APP_LINKEDIN,
+    instagram: import.meta.env.VITE_APP_INSTAGRAM,
+    youtube: import.meta.env.VITE_APP_YOUTUBE,
+  });
+
   return (
     <>
       <header id="header" className="header fixed-top">
@@ -8,10 +22,9 @@ export default function Navbar() {
           <div className="container d-flex justify-content-center justify-content-md-between">
             <div className="contact-info d-flex align-items-center">
               <i className="bi bi-envelope d-flex align-items-center">
-                <a href="mailto:contact@example.com">contact@example.com</a>
-              </i>
-              <i className="bi bi-phone d-flex align-items-center ms-4">
-                <span>+1 5589 55488 55</span>
+                <a href="mailto:saurabhjavadeveloper60@gmail">
+                  {import.meta.env.VITE_APP_EMAIL}
+                </a>
               </i>
             </div>
             <div className="social-links d-none d-md-flex align-items-center">
