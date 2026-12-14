@@ -1,9 +1,10 @@
 import React, { useState } from "react";
+import { Link } from "react-router-dom";
 
 export default function Navbar() {
   let [settingData, SetSettingData] = useState({
     siteName: import.meta.env.VITE_APP_SITE_NAME,
-    map: import.meta.env.VITE_APP_MAP1,
+    map1: import.meta.env.VITE_APP_MAP1,
     address: import.meta.env.VITE_APP_ADDRESS,
     email: import.meta.env.VITE_APP_EMAIL,
     phone: import.meta.env.VITE_APP_PHONE,
@@ -21,25 +22,62 @@ export default function Navbar() {
         <div className="topbar d-flex align-items-center dark-background">
           <div className="container d-flex justify-content-center justify-content-md-between">
             <div className="contact-info d-flex align-items-center">
-              <i className="bi bi-envelope d-flex align-items-center">
-                <a href="mailto:saurabhjavadeveloper60@gmail">
-                  {import.meta.env.VITE_APP_EMAIL}
-                </a>
-              </i>
+              <Link
+                to={`${settingData.map1}`}
+                target="_blank"
+                className="text-light d-flex me-2"
+              >
+                <i className="ms-2 bi bi-geo-alt d-flex me-1"></i>
+                <span className="d-none d-xl-block">{settingData.address}</span>
+              </Link>
+
+              <Link
+                to={`mailto:${settingData.email}`}
+                target="_blank"
+                className="text-light d-flex me-2"
+              >
+                <i className="ms-2 bi bi-envelope d-flex me-1"></i>
+                <span className="d-none d-xl-block">{settingData.email}</span>
+              </Link>
+
+              <Link
+                to={`tel:${settingData.phone}`}
+                target="_blank"
+                className="text-light d-flex me-2"
+              >
+                <i className="ms-2 bi bi-telephone d-flex me-1"></i>
+                <span className="d-none d-xl-block"> {settingData.phone}</span>
+              </Link>
+
+              <Link
+                to={`https://wa.me/${settingData.whatsapp}`}
+                target="_blank"
+                className="text-light
+                d-flex
+                me-2"
+              >
+                <i className="ms-2 bi bi-whatsapp d-flex me-3"></i>
+                <span className="d-none d-xl-block">
+                  {settingData.whatsapp}
+                </span>
+              </Link>
             </div>
-            <div className="social-links d-none d-md-flex align-items-center">
-              <a href="#!" className="twitter">
+            <div className="social-links  d-flex align-items-center">
+              <Link to={settingData.twitter} className="text-light">
                 <i className="bi bi-twitter-x"></i>
-              </a>
-              <a href="#!" className="facebook">
+              </Link>
+              <Link to={settingData.facebook} className="text-light">
                 <i className="bi bi-facebook"></i>
-              </a>
-              <a href="#!" className="instagram">
+              </Link>
+              <Link to={settingData.instagram} className="text-light">
                 <i className="bi bi-instagram"></i>
-              </a>
-              <a href="#!" className="linkedin">
+              </Link>
+              <Link to={settingData.linkedin} className="text-light">
                 <i className="bi bi-linkedin"></i>
-              </a>
+              </Link>
+              <Link to={settingData.youtube} className="text-light">
+                <i className="bi bi-youtube"></i>
+              </Link>
             </div>
           </div>
         </div>
@@ -49,7 +87,7 @@ export default function Navbar() {
             <a href="index.html" className="logo d-flex align-items-center">
               {/* <!-- Uncomment the line below if you also wish to use an image logo -->
           <!-- <img src="assets/img/logo.webp" alt=""/> --> */}
-              <h1 className="sitename">TrendyShop</h1>
+              <h1 className="sitename">{settingData.siteName}</h1>
             </a>
 
             <nav id="navmenu" className="navmenu">
