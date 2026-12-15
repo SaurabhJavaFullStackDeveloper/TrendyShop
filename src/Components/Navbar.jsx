@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, NavLink } from "react-router-dom";
 
 export default function Navbar() {
   let [settingData, SetSettingData] = useState({
@@ -84,111 +84,65 @@ export default function Navbar() {
 
         <div className="branding d-flex align-items-cente">
           <div className="container position-relative d-flex align-items-center justify-content-between">
-            <a href="index.html" className="logo d-flex align-items-center">
+            <Link to="/" className="logo d-flex align-items-center">
               {/* <!-- Uncomment the line below if you also wish to use an image logo -->
           <!-- <img src="assets/img/logo.webp" alt=""/> --> */}
               <h1 className="sitename">{settingData.siteName}</h1>
-            </a>
+            </Link>
 
             <nav id="navmenu" className="navmenu">
               <ul>
                 <li>
-                  <a href="index.html" className="active">
+                  <NavLink to="/" className="active">
                     Home
-                  </a>
+                  </NavLink>
                 </li>
                 <li>
-                  <a href="about.html">About</a>
+                  <NavLink to="/about">About</NavLink>
                 </li>
                 <li>
-                  <a href="departments.html">Departments</a>
+                  <NavLink to="/shop">Shop</NavLink>
                 </li>
                 <li>
-                  <a href="services.html">Services</a>
+                  <NavLink to="/feature">Features</NavLink>
                 </li>
                 <li>
-                  <a href="doctors.html">Doctors</a>
+                  <NavLink to="/faq">Faq</NavLink>
+                </li>
+                <li>
+                  <NavLink to="/contactus">Contact Us</NavLink>
+                </li>
+                <li>
+                  <NavLink to="/testimonial">Testimonial</NavLink>
                 </li>
                 <li className="dropdown">
                   <a href="#">
-                    <span>More Pages</span>{" "}
+                    <span>Saurabh Yadav</span>{" "}
                     <i className="bi bi-chevron-down toggle-dropdown"></i>
                   </a>
                   <ul>
                     <li>
-                      <a href="department-details.html">Department Details</a>
+                      <Link to="/profile?option=Profile">Profile</Link>
                     </li>
                     <li>
-                      <a href="service-details.html">Service Details</a>
+                      <Link to="/profile?option=Wishlist">Wishlist</Link>
                     </li>
                     <li>
-                      <a href="appointment.html">Appointment</a>
+                      <Link to="/profile?option=Orders">Orders</Link>
                     </li>
                     <li>
-                      <a href="testimonials.html">Testimonials</a>
+                      <Link to="/profile?option=Address">Address</Link>
                     </li>
                     <li>
-                      <a href="faq.html">Frequently Asked Questions</a>
+                      <Link to="/cart">Cart</Link>
                     </li>
                     <li>
-                      <a href="gallery.html">Gallery</a>
+                      <Link to="/chekout">Checkout</Link>
                     </li>
                     <li>
-                      <a href="terms.html">Terms</a>
-                    </li>
-                    <li>
-                      <a href="privacy.html">Privacy</a>
-                    </li>
-                    <li>
-                      <a href="404.html">404</a>
+                      <button className="btn ms-2">Logout</button>
                     </li>
                   </ul>
-                </li>
-                <li className="dropdown">
-                  <a href="#">
-                    <span>Dropdown</span>{" "}
-                    <i className="bi bi-chevron-down toggle-dropdown"></i>
-                  </a>
-                  <ul>
-                    <li>
-                      <a href="#">Dropdown 1</a>
-                    </li>
-                    <li className="dropdown">
-                      <a href="#">
-                        <span>Deep Dropdown</span>{" "}
-                        <i className="bi bi-chevron-down toggle-dropdown"></i>
-                      </a>
-                      <ul>
-                        <li>
-                          <a href="#">Deep Dropdown 1</a>
-                        </li>
-                        <li>
-                          <a href="#">Deep Dropdown 2</a>
-                        </li>
-                        <li>
-                          <a href="#">Deep Dropdown 3</a>
-                        </li>
-                        <li>
-                          <a href="#">Deep Dropdown 4</a>
-                        </li>
-                        <li>
-                          <a href="#">Deep Dropdown 5</a>
-                        </li>
-                      </ul>
-                    </li>
-                    <li>
-                      <a href="#">Dropdown 2</a>
-                    </li>
-                    <li>
-                      <a href="#">Dropdown 3</a>
-                    </li>
-                    <li>
-                      <a href="#">Dropdown 4</a>
-                    </li>
-                  </ul>
-                </li>
-                <li>
-                  <a href="contact.html">Contact</a>
                 </li>
               </ul>
               <i className="mobile-nav-toggle d-xl-none bi bi-list"></i>
