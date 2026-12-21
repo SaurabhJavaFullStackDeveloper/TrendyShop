@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { Link, NavLink } from "react-router-dom";
 
 export default function Navbar() {
+  let [showMenu, setShowMenu] = useState(false);
   let [settingData, SetSettingData] = useState({
     siteName: import.meta.env.VITE_APP_SITE_NAME,
     map1: import.meta.env.VITE_APP_MAP1,
@@ -18,7 +19,10 @@ export default function Navbar() {
 
   return (
     <>
-      <header id="header" className="header fixed-top">
+      <header
+        id="header"
+        className={`header fixed-top ${showMenu ? "mobile-nav-active" : ""}`}
+      >
         <div className="topbar d-flex align-items-center dark-background">
           <div className="container d-flex justify-content-center justify-content-md-between">
             <div className="contact-info d-flex align-items-center">
@@ -116,10 +120,10 @@ export default function Navbar() {
                   <NavLink to="/testimonial">Testimonial</NavLink>
                 </li>
                 <li className="dropdown">
-                  <a href="#">
+                  <Link to="/profile">
                     <span>Saurabh Yadav</span>{" "}
                     <i className="bi bi-chevron-down toggle-dropdown"></i>
-                  </a>
+                  </Link>
                   <ul>
                     <li>
                       <Link to="/profile?option=Profile">Profile</Link>
@@ -145,7 +149,10 @@ export default function Navbar() {
                   </ul>
                 </li>
               </ul>
-              <i className="mobile-nav-toggle d-xl-none bi bi-list"></i>
+              <i
+                className={`mobile-nav-toggle d-xl-none bi bi ${showMenu ? "bi-x" : "bi-list"}`}
+                onClick={() => setShowMenu(!showMenu)}
+              ></i>
             </nav>
           </div>
         </div>

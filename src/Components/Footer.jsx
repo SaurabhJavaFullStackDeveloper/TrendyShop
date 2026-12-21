@@ -1,6 +1,21 @@
-import React from "react";
+import React, { useState } from "react";
+import { Link } from "react-router-dom";
 
 export default function Footer() {
+  let [settingData, SetSettingData] = useState({
+    siteName: import.meta.env.VITE_APP_SITE_NAME,
+    map1: import.meta.env.VITE_APP_MAP1,
+    address: import.meta.env.VITE_APP_ADDRESS,
+    email: import.meta.env.VITE_APP_EMAIL,
+    phone: import.meta.env.VITE_APP_PHONE,
+    whatsapp: import.meta.env.VITE_APP_WHATSAPP,
+    facebook: import.meta.env.VITE_APP_FACEBOOK,
+    twitter: import.meta.env.VITE_APP_TWITTER,
+    linkedin: import.meta.env.VITE_APP_LINKEDIN,
+    instagram: import.meta.env.VITE_APP_INSTAGRAM,
+    youtube: import.meta.env.VITE_APP_YOUTUBE,
+  });
+
   return (
     <>
       <footer
@@ -12,32 +27,50 @@ export default function Footer() {
             <div className="row align-items-start">
               <div className="col-lg-5">
                 <div className="brand-section">
-                  <a
-                    href="index.html"
-                    className="logo d-flex align-items-center mb-4"
-                  >
-                    <span className="sitename text-light">TrendyShop</span>
-                  </a>
-                  <p className="brand-description text-light">
-                    Crafting exceptional digital experiences through thoughtful
-                    design and innovative solutions that elevate your brand
-                    presence.
+                  <Link to="/" className="logo d-flex align-items-center mb-2">
+                    <span className="sitename text-light">
+                      {settingData.siteName}
+                    </span>
+                  </Link>
+                  <p className="text-light">
+                    Heritage Ally is your trusted destination for quality
+                    products that blend tradition with modern style,offering a
+                    seamless shopping experience with
+                    reliability,authenticity,and customer satisfaction at its
+                    core.
                   </p>
 
-                  <div className="contact-info mt-5">
+                  <div className="contact-info mt-2">
                     <div className="contact-item">
-                      <i className="bi bi-geo-alt"></i>
-                      <span className="text-light">
-                        123 Creative Boulevard, Design District, NY 10012
-                      </span>
+                      <Link to={settingData.map1} target="_blank">
+                        <i className="text-light bi bi-geo-alt"></i>
+                        <span className="text-light">
+                          {settingData.address}
+                        </span>
+                      </Link>
                     </div>
                     <div className="contact-item">
-                      <i className="bi bi-telephone"></i>
-                      <span className="text-light">+1 (555) 987-6543</span>
+                      <Link to={`mailto:${settingData.email}`} target="_blank">
+                        <i className="text-light bi bi-envelope"></i>
+                        <span className="text-light">{settingData.email}</span>
+                      </Link>
                     </div>
                     <div className="contact-item">
-                      <i className="bi bi-envelope"></i>
-                      <span className="text-light">hello@designstudio.com</span>
+                      <Link to={`tel:${settingData.phone}`} target="_blank">
+                        <i className="text-light bi bi-telephone"></i>
+                        <span className="text-light">{settingData.phone}</span>
+                      </Link>
+                    </div>
+                    <div className="contact-item">
+                      <Link
+                        to={`https://wa.me/${settingData.whatsapp}`}
+                        target="_blank"
+                      >
+                        <i className="text-light bi bi-whatsapp"></i>
+                        <span className="text-light">
+                          {settingData.whatsapp}
+                        </span>
+                      </Link>
                     </div>
                   </div>
                 </div>
@@ -46,95 +79,115 @@ export default function Footer() {
               <div className="col-lg-7">
                 <div className="footer-nav-wrapper">
                   <div className="row">
-                    <div className="col-6 col-lg-3">
-                      <div className="nav-column ">
-                        <h6 className="text-light">Studio</h6>
+                    <div className="col-md-3 col-12">
+                      <div className="nav-column">
+                        <h6 className="text-light">Quick Links</h6>
                         <nav className="footer-nav">
-                          <a href="#!" className="text-light">
-                            Our Story
-                          </a>
-                          <a href="#!" className="text-light">
-                            Design Process
-                          </a>
-                          <a href="#!" className="text-light">
-                            Portfolio
-                          </a>
-                          <a href="#!" className="text-light">
-                            Case Studies
-                          </a>
-                          <a href="#!" className="text-light">
-                            Awards
-                          </a>
+                          <Link to="/" className="text-light">
+                            Home
+                          </Link>
+                          <Link to="/about" className="text-light">
+                            About
+                          </Link>
+                          <Link to="/shop" className="text-light">
+                            Shop
+                          </Link>
+                          <Link to="/feature" className="text-light">
+                            Features
+                          </Link>
+                          <Link to="/faq" className="text-light">
+                            Faq
+                          </Link>
                         </nav>
                       </div>
                     </div>
 
-                    <div className="col-6 col-lg-3">
+                    <div className="col-md-3 col-12">
                       <div className="nav-column">
-                        <h6 className="text-light">Services</h6>
+                        <h6 className="text-light">Important Links</h6>
                         <nav className="footer-nav">
-                          <a href="#!" className="text-light">
-                            Brand Identity
-                          </a>
-                          <a href="#!" className="text-light">
-                            Web Design
-                          </a>
-                          <a href="#!" className="text-light">
-                            Mobile Apps
-                          </a>
-                          <a href="#!" className="text-light">
-                            Digital Strategy
-                          </a>
-                          <a href="#!" className="text-light">
-                            Consultation
-                          </a>
+                          <Link to="/testimonial" className="text-light">
+                            Testimonial
+                          </Link>
+                          <Link to="/contactus" className="text-light">
+                            ContactUs
+                          </Link>
+                          <Link to="/privacy-policy" className="text-light">
+                            Privacy-Policy
+                          </Link>
+                          <Link to="/tc" className="text-light">
+                            Term and Conditions
+                          </Link>
                         </nav>
                       </div>
                     </div>
 
-                    <div className="col-6 col-lg-3">
+                    <div className="col-md-6 col-12">
                       <div className="nav-column">
-                        <h6 className="text-light">Resources</h6>
-                        <nav className="footer-nav">
-                          <a href="#!" className="text-light">
-                            Design Blog
-                          </a>
-                          <a href="#!" className="text-light">
-                            Style Guide
-                          </a>
-                          <a href="#!" className="text-light">
-                            Free Assets
-                          </a>
-                          <a href="#!" className="text-light">
-                            Tutorials
-                          </a>
-                          <a href="#!" className="text-light">
-                            Inspiration
-                          </a>
-                        </nav>
+                        <h6 className="text-light">
+                          Subscribe Our NewsLetter Service
+                        </h6>
+                        <p className="text-light my-3">
+                          Subscribe to the Heritage Ally newsletter to stay
+                          updated with the latest arrivals,exclusive offers, and
+                          special discounts. Get style inspiration and never
+                          miss out on exciting deals delivered straight to your
+                          inbox.
+                        </p>
+                        <div>
+                          <form>
+                            <div className="btn-group w-100 ">
+                              <input
+                                type="email"
+                                name="email"
+                                placeholder="Enter Your Email "
+                                className="form-control rounded-0 rounded-start"
+                              />
+                              <button className="btn btn-dark border">
+                                Subscribe
+                              </button>
+                            </div>
+                          </form>
+                        </div>
                       </div>
-                    </div>
 
-                    <div className="col-6 col-lg-3">
-                      <div className="nav-column">
-                        <h6 className="text-light">Connect</h6>
-                        <nav className="footer-nav">
-                          <a href="#!" className="text-light">
-                            Start Project
-                          </a>
-                          <a href="#!" className="text-light">
-                            Schedule Call
-                          </a>
-                          <a href="#!" className="text-light">
-                            Join Newsletter
-                          </a>
-                          <a href="#!" className="text-light">
-                            Follow Updates
-                          </a>
-                          <a href="#!" className="text-light">
-                            Partnership
-                          </a>
-                        </nav>
+                      <div className="mt-3">
+                        <div className="social-links d-flex align-items-center">
+                          <Link
+                            to={settingData.twitter}
+                            className="text-light me-3"
+                          >
+                            <i className="bi bi-twitter-x"></i>
+                          </Link>
+                          <Link
+                            to={settingData.facebook}
+                            target="_blank"
+                            className="text-light me-3"
+                          >
+                            <i className="bi bi-facebook"></i>
+                          </Link>
+                          <Link
+                            to={settingData.instagram}
+                            target="_blank"
+                            className="text-light me-3"
+                          >
+                            <i className="bi bi-instagram"></i>
+                          </Link>
+                          <Link
+                            to={settingData.linkedin}
+                            target="_blank"
+                            className="text-light me-3"
+                          >
+                            <i className="bi bi-linkedin"></i>
+                          </Link>
+                          <Link
+                            to={settingData.youtube}
+                            target="_blank"
+                            className="text-light me-3"
+                          >
+                            <i className="bi bi-youtube"></i>
+                          </Link>
+                        </div>
                       </div>
                     </div>
                   </div>
@@ -144,7 +197,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="footer-bottom">
+        <div className="footer-bottom border-top" style={{ marginTop: -80 }}>
           <div className="container">
             <div
               className="bottom-content"
@@ -155,40 +208,35 @@ export default function Footer() {
                 <div className="col-lg-6">
                   <div className="copyright">
                     <p className="text-light">
-                      © <span className="sitename text-light">TrendyShop</span>.
-                      All rights reserved.
+                      ©{" "}
+                      <span className="sitename text-light">
+                        {settingData.siteName}
+                      </span>
+                      . All rights reserved.
                     </p>
                   </div>
                 </div>
 
                 <div className="col-lg-6">
                   <div className="legal-links">
-                    <a href="#!" className="text-light">
-                      Privacy Policy
-                    </a>
-                    <a href="#!" className="text-light">
+                    <Link to="/" className="text-light">
+                      Home
+                    </Link>
+                    <Link to="/about" className="text-light">
+                      About
+                    </Link>
+                    <Link to="/shop" className="text-light">
+                      Shop
+                    </Link>
+                    <Link to="/feature" className="text-light">
+                      Features
+                    </Link>
+                    <Link to="/privacy-policy" className="text-light">
+                      Privacy-Policy
+                    </Link>
+                    <Link to="/tc" className="text-light">
                       Terms of Service
-                    </a>
-                    <a href="#!" className="text-light">
-                      Cookie Policy
-                    </a>
-                    <div className="credits text-light">
-                      Designed by{" "}
-                      <a
-                        href="https://bootstrapmade.com/"
-                        className="text-light"
-                      >
-                        BootstrapMade
-                      </a>
-                      . Distributed by{" "}
-                      <a
-                        href="https://themewagon.com"
-                        target="_blank"
-                        className="text-light"
-                      >
-                        Saurabh Yadav
-                      </a>
-                    </div>
+                    </Link>
                   </div>
                 </div>
               </div>
