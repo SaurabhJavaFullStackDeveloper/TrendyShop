@@ -117,6 +117,9 @@ export default function Navbar() {
                   <NavLink to="/contactus">Contact Us</NavLink>
                 </li>
                 <li>
+                  <NavLink to="/admin">Admin</NavLink>
+                </li>
+                <li>
                   <NavLink to="/testimonial">Testimonial</NavLink>
                 </li>
                 <li className="dropdown">
