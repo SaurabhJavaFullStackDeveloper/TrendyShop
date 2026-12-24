@@ -13,6 +13,8 @@ import PrivacyPolicy from "./Components/PrivacyPolicy";
 import TermsAndConditionPolicy from "./Components/TermsAndConditionPolicy";
 import TestimonialPage from "./Pages/TestimonialPage";
 import AdminHomePage from "./Pages/Admin/AdminHomePage";
+import AdminMainCategoryPage from "./Pages/Admin/MainCategory/AdminMainCategoryPage";
+import AdminCreateMainCategoryPage from "./Pages/Admin/MainCategory/AdminCreateMainCategoryPage";
 
 export default function App() {
   return (
@@ -32,6 +34,14 @@ export default function App() {
 
           {/* Admin Routes */}
           <Route path="/admin" element={<AdminHomePage />} />
+          <Route
+            path="/admin/maincategory"
+            element={<AdminMainCategoryPage />}
+          />
+          <Route
+            path="/admin/maincategory/create"
+            element={<AdminCreateMainCategoryPage />}
+          />
           <Route path="/*" element={<ErrorPage />} />
         </Routes>
         <Footer />
