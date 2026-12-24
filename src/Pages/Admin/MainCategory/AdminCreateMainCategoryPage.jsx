@@ -1,6 +1,8 @@
 import React, { useState } from "react";
-import AdminSideBar from "../AdminSideBar";
+
 import { Link } from "react-router-dom";
+import TextValidators from "../../../FormValidator/TextValidators";
+import AdminSideBar from "../AdminSideBar";
 
 export default function AdminCreateMainCategoryPage() {
   let [data, setData] = useState({
@@ -10,12 +12,31 @@ export default function AdminCreateMainCategoryPage() {
   });
   let [errorMessage, setErrorMessage] = useState({
     name: "Name Field is Mandatory",
-    pic: "Pic Filed is Mandatory",
+    pic: "Pic Field is Mandatory",
   });
   let [show, setShow] = useState(false);
-  function getInputData(e) {}
+  function getInputData(e) {
+    let name = e.target.name;
+    let value = name === "pic" ? e.target.files[0].name : e.target.value;
+
+    setData({
+      ...data,
+      [name]: name === "status" ? (value === "1" ? true : false) : value,
+    });
+    setErrorMessage({ ...errorMessage, [name]: TextValidators(e) });
+  }
   function postData(e) {
     e.preventDefault();
+    let error = Object.values(errorMessage).find((x) => x !== "");
+    if (error) {
+      setShow(true);
+    } else {
+      alert(`
+            Name : ${data.name}
+            Pic  : ${data.pic}
+            Status : ${data.status}
+            `);
+    }
   }
   return (
     <>
@@ -42,7 +63,7 @@ export default function AdminCreateMainCategoryPage() {
                     name="name"
                     onChange={getInputData}
                     placeholder="Product Name"
-                    className={`form-control ${show && errorMessage.name ? "border-danger" : "border-primary"}`}
+                    className={`form-control  ${show && errorMessage.name ? "border-danger" : "border-primary"} `}
                   />
                   {show && errorMessage.name ? (
                     <p className="text-danger">{errorMessage.name}</p>
@@ -56,12 +77,13 @@ export default function AdminCreateMainCategoryPage() {
                     type="file"
                     name="pic"
                     onChange={getInputData}
-                    className={`form-control ${show && errorMessage.pic ? "border-danger" : "border-primary"}`}
+                    className={`form-control  ${show && errorMessage.pic ? "border-danger" : "border-primary"} `}
                   />
                   {show && errorMessage.name ? (
                     <p className="text-danger">{errorMessage.pic}</p>
                   ) : null}
                 </div>
+
                 <div className="col-md-6 mb-3">
                   <label>
                     Status <span className="text-danger">*</span>
@@ -75,7 +97,6 @@ export default function AdminCreateMainCategoryPage() {
                     <option value="0">Inactive</option>
                   </select>
                 </div>
-
                 <div className="col-12">
                   <button type="submit" className="btn btn-primary w-100">
                     Create
