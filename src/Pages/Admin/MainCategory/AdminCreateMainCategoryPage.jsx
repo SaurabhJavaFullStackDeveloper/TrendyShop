@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import TextValidators from "../../../FormValidator/TextValidators";
 import AdminSideBar from "../AdminSideBar";
 
@@ -15,9 +15,14 @@ export default function AdminCreateMainCategoryPage() {
     pic: "Pic Field is Mandatory",
   });
   let [show, setShow] = useState(false);
+  let [MainCategoryStateData, setMainCategoryStateData] = useState([]);
+  let navigate = useNavigate();
   function getInputData(e) {
     let name = e.target.name;
-    let value = name === "pic" ? e.target.files[0].name : e.target.value;
+    let value =
+      name === "pic"
+        ? "maincategory/" + e.target.files[0].name
+        : e.target.value; //DummyServer
 
     setData({
       ...data,
@@ -25,17 +30,39 @@ export default function AdminCreateMainCategoryPage() {
     });
     setErrorMessage({ ...errorMessage, [name]: TextValidators(e) });
   }
-  function postData(e) {
+  async function postData(e) {
     e.preventDefault();
     let error = Object.values(errorMessage).find((x) => x !== "");
     if (error) {
       setShow(true);
     } else {
-      alert(`
-            Name : ${data.name}
-            Pic  : ${data.pic}
-            Status : ${data.status}
-            `);
+      let item = MainCategoryStateData.find(
+        (x) => x.name?.toLocaleLowerCase() === data.name?.toLocaleLowerCase(),
+      );
+      if (item) {
+        setShow(true);
+        setErrorMessage({
+          ...errorMessage,
+          name: "Main Category With this Name is Already Exist",
+        });
+        return;
+      }
+      let response = await fetch(
+        `${import.meta.env.VITE_APP_BACKEND_SERVER}/maincategory`,
+        {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({ ...data }),
+        },
+      );
+
+      response = await response.json();
+      if (response) {
+        navigate("/admin/maincategory");
+      } else {
+        console.log(response);
+        alert("Something Went Wrong");
+      }
     }
   }
   return (
