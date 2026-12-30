@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 
 import { Link, useNavigate } from "react-router-dom";
 import TextValidators from "../../../FormValidator/TextValidators";
@@ -65,6 +65,22 @@ export default function AdminCreateMainCategoryPage() {
       }
     }
   }
+  useEffect(() => {
+    (async () => {
+      let response = await fetch(
+        `${import.meta.env.VITE_APP_BACKEND_SERVER}/maincategory`,
+        {
+          method: "GET",
+          headers: {
+            "content-type": "application/json",
+          },
+        },
+      );
+      response = await response.json();
+      setMainCategoryStateData(response);
+    })();
+  }, []);
+
   return (
     <>
       <div className="container my-3 admin">
