@@ -4,6 +4,24 @@ import { Link } from "react-router-dom";
 
 export default function AdminMainCategoryPage() {
   let [MainCategoryStateData, setMainCategoryStateData] = useState([]);
+  async function deleteRecord(id) {
+    if (window.confirm("Are You Sure to Delete That Record : ")) {
+      let response = await fetch(
+        `${import.meta.env.VITE_APP_BACKEND_SERVER}/maincategory/${id}`,
+        {
+          method: "DELETE",
+          headers: {
+            contentType: "application/json",
+          },
+        },
+      );
+      response = await response.json();
+      setMainCategoryStateData(
+        MainCategoryStateData.filter((x) => x.id !== id),
+      );
+    }
+  }
+
   useEffect(() => {
     (async () => {
       let response = await fetch(
@@ -75,7 +93,10 @@ export default function AdminMainCategoryPage() {
                           </Link>
                         </td>
                         <td>
-                          <button className="btn btn-danger">
+                          <button
+                            className="btn btn-danger"
+                            onClick={() => deleteRecord(item.id)}
+                          >
                             <i className="bi bi-trash"></i>
                           </button>
                         </td>
